@@ -22,26 +22,26 @@
 
 所有版式的**可编辑文字全部绑定为真实 OOXML `<p:ph>` 占位符**，页脚包含 `会员空间平台`（`ftr` idx=11）与自动页码（`sldNum` idx=12）。
 
-| # | 版式名称 | 核心用途 | 占位符结构摘要 |
-| :--- | :--- | :--- | :--- |
-| 01 | `封面` | 文档封面 | `ctrTitle` 主标题、`subTitle` 副标题、`body` 阶段/版本元数据、页脚+页码 |
-| 02 | `目录` | 章节导览 | `title`、6× `body`（左/右两列编号与章节标题）、页脚+页码 |
-| 03 | `章节页` | 篇章分隔 | `title` 章节编号与标题、`subTitle` 核心导语、页脚+页码 |
-| 04 | `标题加正文` | 标准叙事页 | `title`、`subTitle`、`body` 正文要点区、页脚+页码 |
-| 05 | `两栏` | 双维度并列对比 | `title`、左栏 `body`、右栏 `body`、页脚+页码 |
-| 06 | `三栏卡片` | 三要点/能力卡片 | `title`、`subTitle`、3× 并列卡片 `body`、页脚+页码 |
-| 07 | `左图右文` | 图文混排说明 | `title`、左侧 `pic` 图片占位符、右侧 `body`、页脚+页码 |
-| 08 | `全幅图片` | 全屏视觉封面/案例 | 全幅 `pic` 背景占位符、底部叠加 `title` + `body`、页脚+页码 |
-| 09 | `关键数字大字报` | KPI 核心指标速览 | `title`、3× 大字数值 `body` + 3× 说明 `body` + 底部洞察 `body` |
-| 10 | `柱状图` | 分类对比柱状图 | `title`、原生可编辑 `chart`（`COLUMN_CLUSTERED`）、右侧 `body` 结论 |
-| 11 | `折线图` | 趋势演进折线图 | `title`、原生可编辑 `chart`（`LINE_MARKERS`）、右侧 `body` 结论 |
-| 12 | `环形图` | 结构占比环形图 | `title`、原生可编辑 `chart`（`DOUGHNUT`）、右侧 `body` 结论 |
-| 13 | `表格` | 结构化对比矩阵 | `title`、原生可编辑 `tbl` 表格占位符、底部 `body` 注脚 |
-| 14 | `时间线` | 阶段里程碑推进 | `title`、`subTitle`、4× 里程碑卡片 `body` |
-| 15 | `流程图` | 端到端业务闭环 | `title`、`subTitle`、5× 流程节点卡片 `body` |
-| 16 | `结束页` | 收尾致谢与联系 | `ctrTitle`、`subTitle`、页脚+页码 |
+| # | 版式名称 | 核心用途 | 占位符结构摘要 | 实渲截图 |
+| :--- | :--- | :--- | :--- | :--- |
+| 01 | `封面` | 文档封面 | `ctrTitle` 主标题、`subTitle` 副标题、`body` 阶段/版本元数据、页脚+页码 | [01_封面.png](docs/screenshots/layouts/01_封面.png) |
+| 02 | `目录` | 章节导览 | `title`、6× `body`（左/右两列编号与章节标题）、页脚+页码 | [02_目录.png](docs/screenshots/layouts/02_目录.png) |
+| 03 | `章节页` | 篇章分隔 | `title` 章节编号与标题、`subTitle` 核心导语、页脚+页码 | [03_章节页.png](docs/screenshots/layouts/03_章节页.png) |
+| 04 | `标题加正文` | 标准叙事页 | `title`、`subTitle`、`body` 正文要点区、页脚+页码 | [04_标题加正文.png](docs/screenshots/layouts/04_标题加正文.png) |
+| 05 | `两栏` | 双维度并列对比 | `title`、左栏 `body`、右栏 `body`、页脚+页码 | [05_两栏.png](docs/screenshots/layouts/05_两栏.png) |
+| 06 | `三栏卡片` | 三要点/能力卡片 | `title`、`subTitle`、3× 并列卡片 `body`、页脚+页码 | [06_三栏卡片.png](docs/screenshots/layouts/06_三栏卡片.png) |
+| 07 | `左图右文` | 图文混排说明 | `title`、左侧 `pic` 图片占位符、右侧 `body`、页脚+页码 | [07_左图右文.png](docs/screenshots/layouts/07_左图右文.png) |
+| 08 | `全幅图片` | 全屏视觉封面/案例 | 全幅 `pic` 背景占位符、底部叠加 `title` + `body`、页脚+页码 | [08_全幅图片.png](docs/screenshots/layouts/08_全幅图片.png) |
+| 09 | `关键数字大字报` | KPI 核心指标速览 | `title`、3× 大字数值 `body` + 3× 说明 `body` + 底部洞察 `body` | [09_关键数字大字报.png](docs/screenshots/layouts/09_关键数字大字报.png) |
+| 10 | `柱状图` | 分类对比柱状图 | `title`、原生可编辑 `chart`（`COLUMN_CLUSTERED`）、右侧 `body` 结论 | [10_柱状图.png](docs/screenshots/layouts/10_柱状图.png) |
+| 11 | `折线图` | 趋势演进折线图 | `title`、原生可编辑 `chart`（`LINE_MARKERS`）、右侧 `body` 结论 | [11_折线图.png](docs/screenshots/layouts/11_折线图.png) |
+| 12 | `环形图` | 结构占比环形图 | `title`、原生可编辑 `chart`（`DOUGHNUT`）、右侧 `body` 结论 | [12_环形图.png](docs/screenshots/layouts/12_环形图.png) |
+| 13 | `表格` | 结构化对比矩阵 | `title`、原生可编辑 `tbl` 表格占位符、底部 `body` 注脚 | [13_表格.png](docs/screenshots/layouts/13_表格.png) |
+| 14 | `时间线` | 阶段里程碑推进 | `title`、`subTitle`、4× 里程碑卡片 `body` | [14_时间线.png](docs/screenshots/layouts/14_时间线.png) |
+| 15 | `流程图` | 端到端业务闭环 | `title`、`subTitle`、5× 流程节点卡片 `body` | [15_流程图.png](docs/screenshots/layouts/15_流程图.png) |
+| 16 | `结束页` | 收尾致谢与联系 | `ctrTitle`、`subTitle`、页脚+页码 | [16_结束页.png](docs/screenshots/layouts/16_结束页.png) |
 
-> 说明：16 种版式清单截图见 [00_16_named_layouts_list.png](docs/screenshots/00_16_named_layouts_list.png)，封面实测缩略图见 [01_cover_quicklook.png](docs/screenshots/01_cover_quicklook.png)。
+> 说明：16 种版式总览见 [00_16_named_layouts_list.png](docs/screenshots/00_16_named_layouts_list.png)，封面 QuickLook 见 [01_cover_quicklook.png](docs/screenshots/01_cover_quicklook.png)，`.potx` 母版实渲见 [01_封面_potx.png](docs/screenshots/potx/01_封面_potx.png)；5 页使用指南实渲见：[01_版式选择.png](docs/screenshots/guide/01_版式选择.png) · [02_文字量上限与字体回退.png](docs/screenshots/guide/02_文字量上限与字体回退.png) · [03_图片裁切与图标规范.png](docs/screenshots/guide/03_图片裁切与图标规范.png) · [04_图表用色对照.png](docs/screenshots/guide/04_图表用色对照.png) · [05_常见错误对比.png](docs/screenshots/guide/05_常见错误对比.png)。
 
 ---
 
@@ -59,9 +59,11 @@
 
 ---
 
-## 四、参数化一键同步企业色号（如何替换为买家最终主色）
+## 四、参数化与上游色板/图标说明（占位色板如实披露）
 
-本工程不绑定任何不可替换的硬编码色值。若需切换为 `S1-BRAND-001` 最终审定品牌色，只需修改 [config/brand_palette.json](config/brand_palette.json) 并重新生成全部文件：
+由于上游兄弟任务 `#2716`（品牌色规范）、`#2713`（数据可视化色板）及 `#2734`/`#2736`（图标组）的交付物在本任务上下文中不可直接读取，本仓采用**自洽的占位品牌色板**与**脚本生成的 24×24 `currentColor` 极简线性品牌图标组**（未冒称客户既定终稿资产）。
+
+所有色号与字体配置均集中在 [config/brand_palette.json](config/brand_palette.json)。如需切换为客户终稿品牌主色或数据色板，只需编辑该 JSON 并放回新版 SVG 图标至 `assets/icons/svg/`，再一键重生成全部产物：
 
 ```bash
 # 1. 安装依赖（均采用 MIT / BSD / MIT-CMU 宽松开源协议）

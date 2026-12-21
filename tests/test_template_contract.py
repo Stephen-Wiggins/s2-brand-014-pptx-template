@@ -78,3 +78,12 @@ def test_brand_svg_icons_conform_to_24px_current_color() -> None:
         assert root.get("viewBox") == "0 0 24 24"
         assert "currentColor" in txt
         assert not re.search(r"#[0-9A-Fa-f]{3,6}", txt), f"Hardcoded color in {svg_path.name}"
+
+
+def test_rendered_layout_guide_and_potx_screenshots_exist() -> None:
+    ss_root = ROOT / "docs" / "screenshots"
+    layout_pngs = sorted((ss_root / "layouts").glob("*.png"))
+    guide_pngs = sorted((ss_root / "guide").glob("*.png"))
+    assert len(layout_pngs) == 16
+    assert len(guide_pngs) == 5
+    assert (ss_root / "potx" / "01_封面_potx.png").exists()
