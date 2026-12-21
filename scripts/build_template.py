@@ -38,14 +38,23 @@ def _rgb(hex_str: str) -> RGBColor:
 
 def _set_lines(placeholder: Any, lines: list[tuple[str, int, bool, str | None]]) -> None:
     """Populate a text placeholder with explicit (text, pt_size, bold, hex_color) lines."""
+    from lxml import etree
+
+    ns_a = "http://schemas.openxmlformats.org/drawingml/2006/main"
     tf = placeholder.text_frame
     tf.clear()
     tf.word_wrap = True
     for i, (text, sz, bold, col_hex) in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.space_after = Pt(6)
+        is_bullet = text.startswith("• ")
+        clean_text = text[2:] if is_bullet else text
+        if not is_bullet:
+            ppr = p._p.get_or_add_pPr()
+            if ppr.find(f"{{{ns_a}}}buNone") is None:
+                etree.SubElement(ppr, f"{{{ns_a}}}buNone")
         run = p.add_run()
-        run.text = text
+        run.text = clean_text
         run.font.size = Pt(sz)
         run.font.bold = bold
         if col_hex:

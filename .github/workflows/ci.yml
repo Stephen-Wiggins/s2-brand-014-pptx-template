@@ -73,6 +73,8 @@ jobs:
           test "$GUIDE_PAGES" -eq 5
 
           pdftoppm -png -r 120 "ci-renders/main/会员空间平台-16x9模板与使用指南.pdf" ci-renders/main/slide
+          pdftoppm -png -r 120 "ci-renders/potx/会员空间平台-16x9模板.pdf" ci-renders/potx/potx
+          pdftoppm -png -r 120 "ci-renders/guide/会员空间平台-5页使用指南.pdf" ci-renders/guide/guide
           PNG_COUNT=$(ls -1 ci-renders/main/slide-*.png | wc -l)
           echo "PNG_COUNT=$PNG_COUNT"
           test "$PNG_COUNT" -eq 21
@@ -81,4 +83,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: libreoffice-rendered-slides
-          path: ci-renders/main/slide-*.png
+          path: |
+            ci-renders/main/slide-*.png
+            ci-renders/potx/potx-*.png
+            ci-renders/guide/guide-*.png
