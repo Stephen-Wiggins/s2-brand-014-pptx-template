@@ -1,0 +1,69 @@
+{
+  "brand_name": "会员空间平台",
+  "theme_name": "会员空间平台品牌主题",
+  "palette_source_note": "占位品牌色板（按 TDesign 10 级基准色阶对齐，参数化配置；对接 S2-BRAND-005/#2716 与 S2-BRAND-006/#2713 正式色表时仅需更新本文件并重跑 scripts/build_template.py）",
+  "theme_colors_12": {
+    "dk1": {"name": "深色 1（正文主黑）", "hex": "1D2129", "usage": "正文字体、核心标题文字（对比度 15.9:1）"},
+    "lt1": {"name": "浅色 1（纯白画布）", "hex": "FFFFFF", "usage": "幻灯片主背景、深色页反白文字"},
+    "dk2": {"name": "深色 2（品牌深海蓝）", "hex": "0D2B52", "usage": "封面/章节页/结束页深色背景、表头底色"},
+    "lt2": {"name": "浅色 2（浅灰蓝卡片）", "hex": "F2F5FA", "usage": "卡片容器背景、斑马纹底色"},
+    "accent1": {"name": "着色 1（品牌主蓝）", "hex": "0052D9", "usage": "主强调色、第 1 数据系列、主图标与导航高亮"},
+    "accent2": {"name": "着色 2（青碧绿）", "hex": "0E8A78", "usage": "辅助色 1、第 2 数据系列、产业连接状态"},
+    "accent3": {"name": "着色 3（琥珀金）", "hex": "D97706", "usage": "强调色、第 3 数据系列、关键数字突出"},
+    "accent4": {"name": "着色 4（靛紫）", "hex": "5E4AE3", "usage": "辅助色 2、第 4 数据系列、AI 工具与数据洞察"},
+    "accent5": {"name": "着色 5（信息天蓝）", "hex": "0284C7", "usage": "信息色、第 5 数据系列、辅助流程节点"},
+    "accent6": {"name": "着色 6（成功绿）", "hex": "16A34A", "usage": "成功色、第 6 数据系列、正向指标达成"},
+    "hlink": {"name": "超链接", "hex": "0052D9", "usage": "正文与参考来源可点击链接文字"},
+    "folHlink": {"name": "已访问超链接", "hex": "4C3B9E", "usage": "已访问超链接状态"}
+  },
+  "dataviz_categorical_palette": [
+    {"index": 1, "name": "数据蓝", "hex": "0052D9"},
+    {"index": 2, "name": "数据青", "hex": "0E8A78"},
+    {"index": 3, "name": "数据琥珀", "hex": "D97706"},
+    {"index": 4, "name": "数据靛紫", "hex": "5E4AE3"},
+    {"index": 5, "name": "数据天蓝", "hex": "0284C7"},
+    {"index": 6, "name": "数据翠绿", "hex": "16A34A"},
+    {"index": 7, "name": "数据珊瑚", "hex": "DC2626"},
+    {"index": 8, "name": "数据深灰", "hex": "4E5969"}
+  ],
+  "neutral_scale": {
+    "n1": "FFFFFF",
+    "n2": "F7F9FC",
+    "n3": "F2F5FA",
+    "n4": "E5E6EB",
+    "n5": "C9CDD4",
+    "n6": "86909C",
+    "n7": "4E5969",
+    "n8": "272E3B",
+    "n9": "1D2129"
+  },
+  "fonts": {
+    "major_latin": "Inter",
+    "major_ea": "PingFang SC",
+    "minor_latin": "Inter",
+    "minor_ea": "PingFang SC",
+    "fallbacks": {
+      "macos": "PingFang SC + Helvetica Neue",
+      "windows": "Microsoft YaHei + Segoe UI",
+      "linux_opensource": "Noto Sans CJK SC + Liberation Sans / DejaVu Sans"
+    }
+  },
+  "layout_names_16": [
+    "封面",
+    "目录",
+    "章节页",
+    "标题加正文",
+    "两栏",
+    "三栏卡片",
+    "左图右文",
+    "全幅图片",
+    "关键数字大字报",
+    "柱状图",
+    "折线图",
+    "环形图",
+    "表格",
+    "时间线",
+    "流程图",
+    "结束页"
+  ]
+}

@@ -1,0 +1,84 @@
+name: CI Verify S2-BRAND-014 PPTX & POTX
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ooxml-verify-and-license:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Regenerate deliverables from parameterized palette
+        run: python scripts/build_template.py
+
+      - name: Lint with ruff
+        run: ruff check scripts tests
+
+      - name: Run pytest contract tests
+        run: pytest -v
+
+      - name: Run OOXML structural & 12-slot/chart/placeholder verification
+        run: python scripts/verify_ooxml.py
+
+      - name: Audit production dependency licenses (no GPL/AGPL/LGPL/MPL)
+        run: python scripts/check_licenses.py --prod-from pyproject.toml
+
+  libreoffice-pptx-potx-render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install LibreOffice Impress, Poppler, and CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress poppler-utils fonts-noto-cjk
+
+      - name: Install Python deps & regenerate deliverables
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          python scripts/build_template.py
+
+      - name: Headless LibreOffice render .pptx, .potx, and 5-page guide + verify page counts
+        run: |
+          mkdir -p ci-renders/main ci-renders/potx ci-renders/guide
+          libreoffice --headless --convert-to pdf --outdir ci-renders/main "output/会员空间平台-16x9模板与使用指南.pptx"
+          libreoffice --headless --convert-to pdf --outdir ci-renders/potx "output/会员空间平台-16x9模板.potx"
+          libreoffice --headless --convert-to pdf --outdir ci-renders/guide "output/会员空间平台-5页使用指南.pptx"
+
+          MAIN_PAGES=$(pdfinfo "ci-renders/main/会员空间平台-16x9模板与使用指南.pdf" | awk '/^Pages:/ {print $2}')
+          POTX_PAGES=$(pdfinfo "ci-renders/potx/会员空间平台-16x9模板.pdf" | awk '/^Pages:/ {print $2}')
+          GUIDE_PAGES=$(pdfinfo "ci-renders/guide/会员空间平台-5页使用指南.pdf" | awk '/^Pages:/ {print $2}')
+
+          echo "MAIN_PAGES=$MAIN_PAGES POTX_PAGES=$POTX_PAGES GUIDE_PAGES=$GUIDE_PAGES"
+          test "$MAIN_PAGES" -eq 21
+          test "$POTX_PAGES" -eq 1
+          test "$GUIDE_PAGES" -eq 5
+
+          pdftoppm -png -r 120 "ci-renders/main/会员空间平台-16x9模板与使用指南.pdf" ci-renders/main/slide
+          PNG_COUNT=$(ls -1 ci-renders/main/slide-*.png | wc -l)
+          echo "PNG_COUNT=$PNG_COUNT"
+          test "$PNG_COUNT" -eq 21
+
+      - name: Upload rendered slide PNGs for visual inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: libreoffice-rendered-slides
+          path: ci-renders/main/slide-*.png

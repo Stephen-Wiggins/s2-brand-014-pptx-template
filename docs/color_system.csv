@@ -1,0 +1,30 @@
+﻿category,slot_or_index,name,hex,usage
+theme_12_slot,dk1,深色 1（正文主黑）,#1D2129,正文字体、核心标题文字（对比度 15.9:1）
+theme_12_slot,lt1,浅色 1（纯白画布）,#FFFFFF,幻灯片主背景、深色页反白文字
+theme_12_slot,dk2,深色 2（品牌深海蓝）,#0D2B52,封面/章节页/结束页深色背景、表头底色
+theme_12_slot,lt2,浅色 2（浅灰蓝卡片）,#F2F5FA,卡片容器背景、斑马纹底色
+theme_12_slot,accent1,着色 1（品牌主蓝）,#0052D9,主强调色、第 1 数据系列、主图标与导航高亮
+theme_12_slot,accent2,着色 2（青碧绿）,#0E8A78,辅助色 1、第 2 数据系列、产业连接状态
+theme_12_slot,accent3,着色 3（琥珀金）,#D97706,强调色、第 3 数据系列、关键数字突出
+theme_12_slot,accent4,着色 4（靛紫）,#5E4AE3,辅助色 2、第 4 数据系列、AI 工具与数据洞察
+theme_12_slot,accent5,着色 5（信息天蓝）,#0284C7,信息色、第 5 数据系列、辅助流程节点
+theme_12_slot,accent6,着色 6（成功绿）,#16A34A,成功色、第 6 数据系列、正向指标达成
+theme_12_slot,hlink,超链接,#0052D9,正文与参考来源可点击链接文字
+theme_12_slot,folHlink,已访问超链接,#4C3B9E,已访问超链接状态
+dataviz_categorical,series_1,数据蓝,#0052D9,原生图表系列按序使用
+dataviz_categorical,series_2,数据青,#0E8A78,原生图表系列按序使用
+dataviz_categorical,series_3,数据琥珀,#D97706,原生图表系列按序使用
+dataviz_categorical,series_4,数据靛紫,#5E4AE3,原生图表系列按序使用
+dataviz_categorical,series_5,数据天蓝,#0284C7,原生图表系列按序使用
+dataviz_categorical,series_6,数据翠绿,#16A34A,原生图表系列按序使用
+dataviz_categorical,series_7,数据珊瑚,#DC2626,原生图表系列按序使用
+dataviz_categorical,series_8,数据深灰,#4E5969,原生图表系列按序使用
+neutral_scale,n1,中性灰 n1,#FFFFFF,文字/边框/分割线/底色
+neutral_scale,n2,中性灰 n2,#F7F9FC,文字/边框/分割线/底色
+neutral_scale,n3,中性灰 n3,#F2F5FA,文字/边框/分割线/底色
+neutral_scale,n4,中性灰 n4,#E5E6EB,文字/边框/分割线/底色
+neutral_scale,n5,中性灰 n5,#C9CDD4,文字/边框/分割线/底色
+neutral_scale,n6,中性灰 n6,#86909C,文字/边框/分割线/底色
+neutral_scale,n7,中性灰 n7,#4E5969,文字/边框/分割线/底色
+neutral_scale,n8,中性灰 n8,#272E3B,文字/边框/分割线/底色
+neutral_scale,n9,中性灰 n9,#1D2129,文字/边框/分割线/底色

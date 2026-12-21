@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s2-brand-014-pptx-template"
+version = "1.0.0"
+description = "S2-BRAND-014: 16:9 Presentation Master Template, 16 Named Slide Layouts, 12 Theme Colors, Native Charts & 5-Page Usage Guide"
+requires-python = ">=3.12"
+dependencies = [
+  "python-pptx>=1.0.2,<2.0",
+  "lxml>=5.3.0,<7.0",
+  "pillow>=11.0.0,<14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
