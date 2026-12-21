@@ -204,10 +204,20 @@ def _build_deco_sp(shape_id: int, spec: DecoSpec) -> etree._Element:
 
     if spec.text:
         tx = etree.SubElement(sp, _q(NS_P, "txBody"))
-        etree.SubElement(tx, _q(NS_A, "bodyPr"), wrap="square", anchor="ctr")
+        etree.SubElement(
+            tx,
+            _q(NS_A, "bodyPr"),
+            wrap="none",
+            lIns="0",
+            tIns="0",
+            rIns="0",
+            bIns="0",
+            anchor="ctr",
+        )
         etree.SubElement(tx, _q(NS_A, "lstStyle"))
         p = etree.SubElement(tx, _q(NS_A, "p"))
-        etree.SubElement(p, _q(NS_A, "pPr"), algn="ctr")
+        ppr = etree.SubElement(p, _q(NS_A, "pPr"), algn="ctr")
+        etree.SubElement(ppr, _q(NS_A, "buNone"))
         r = etree.SubElement(p, _q(NS_A, "r"))
         _add_rpr(r, spec, is_placeholder=False)
         t = etree.SubElement(r, _q(NS_A, "t"))
@@ -533,7 +543,7 @@ def get_16_layout_definitions() -> list[dict[str, Any]]:
             "phs": [
                 PhSpec(0, "title", "页面标题", 0.65, 0.34, 11.5, 0.68, "点击编辑表格标题", font_pt=26, bold=True, color_scheme="dk2", major_font=True),
                 PhSpec(1, "tbl", "表格占位符", 0.65, 1.38, 12.03, 4.62, "原生可编辑数据表格区域", font_pt=13, color_scheme="dk1", align="ctr", anchor="ctr"),
-                PhSpec(2, "body", "表格口径备注", 0.85, 6.24, 11.6, 0.44, "数据口径与备注说明", font_pt=12, color_scheme="dk2", anchor="ctr"),
+                PhSpec(2, "body", "表格口径备注", 0.85, 6.24, 11.6, 0.44, "数据口径与备注说明", font_pt=12, color_scheme="dk2", anchor="ctr", show_bullets=False),
                 *_footer_placeholders(),
             ],
         },
@@ -549,7 +559,7 @@ def get_16_layout_definitions() -> list[dict[str, Any]]:
                     for i, acc in enumerate(("accent1", "accent2", "accent3", "accent4"))
                     for x in [0.65 + i * 3.08]
                     for d in [
-                        DecoSpec(x + 1.25, 2.33, 0.42, 0.42, fill_scheme=acc, shape_type="ellipse", text=f"Q{i+1}", font_pt=11, bold=True, text_scheme="lt1"),
+                        DecoSpec(x + 1.13, 2.27, 0.56, 0.56, fill_scheme=acc, shape_type="ellipse", text=f"Q{i+1}", font_pt=12, bold=True, text_scheme="lt1"),
                         DecoSpec(x, 3.00, 2.82, 3.65, fill_scheme="lt2", shape_type="roundRect"),
                         DecoSpec(x, 3.00, 2.82, 0.10, fill_scheme=acc),
                     ]

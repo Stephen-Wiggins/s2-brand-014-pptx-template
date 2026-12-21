@@ -78,13 +78,25 @@ def _req_name(req_str: str) -> str | None:
     return m.group(1).lower().replace("_", "-") if m else None
 
 
+def _should_include(req_str: str) -> str | None:
+    try:
+        from packaging.requirements import Requirement
+
+        req = Requirement(req_str)
+        if req.marker is not None and not req.marker.evaluate():
+            return None
+        return req.name.lower().replace("_", "-")
+    except Exception:
+        return _req_name(req_str)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--prod-from", type=Path, default=Path("pyproject.toml"))
     args = parser.parse_args()
 
     data = tomllib.loads(args.prod_from.read_text(encoding="utf-8"))
-    queue = [n for r in data.get("project", {}).get("dependencies", []) if ";" not in r and (n := _req_name(r))]
+    queue = [n for r in data.get("project", {}).get("dependencies", []) if (n := _should_include(r))]
     visited: set[str] = set()
     violations: list[str] = []
 
@@ -100,7 +112,7 @@ def main() -> int:
         for dep in dist.requires or []:
             if "extra" in dep:
                 continue
-            dn = _req_name(dep)
+            dn = _should_include(dep)
             if dn and dn not in visited:
                 queue.append(dn)
 
